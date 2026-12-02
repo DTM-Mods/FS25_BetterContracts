@@ -14,7 +14,7 @@ This is the DTM Mods fork. The original mod is by Mmtrx: [Mmtrx/FS25_BetterContr
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/license.jpg" alt="License" width="100%">
 </p>
 
-GPL-3.0, the licence of the original Better Contracts by Mmtrx; see [LICENSE](LICENSE).
+GPL-3.0, the license of the original Better Contracts by Mmtrx; see [LICENSE](LICENSE).
 
 ---
 
