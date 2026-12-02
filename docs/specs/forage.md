@@ -20,7 +20,8 @@ and the windrow a player sells counts toward the contract. The rest of harvest c
 - **FORAGE-011** The vehicle groups offered for a harvest contract on a grass-like fruit (when it is created, when a
   savegame loads, in the vehicle selection dialog) are the `GREEN_FORAGE` groups of its field size whenever any
   `GREEN_FORAGE` group is loaded, whatever variant the contract itself reports. Other contracts get the groups of
-  their own type, size and variant.
+  their own type, size and variant (all groups of their size when they report no variant), also when their fruit
+  is grass-like: a sow contract on grass gets sowing groups.
 - **FORAGE-012** `missionVehicles/baseGame.xml` adds nine `GREEN_FORAGE` harvest groups, three per field size, all
   of them base game vehicles (`$data/vehicles/...`). Each has a mower, a direct cutter or a self-propelled mower,
   and a loader wagon or a forage harvester.
@@ -36,11 +37,15 @@ and the windrow a player sells counts toward the contract. The rest of harvest c
   `rudolphSohn/tdk301RP` twice; then `krone/bigM450`, `claas/jaguar990TT`, `claas/pickUp300`,
   `johnDeere/series8R` (motor 2), `rudolphSohn/tdk301RP`; then `newHolland/fr780`, `newHolland/fb130`,
   `johnDeere/series8R` (motor 2), `rudolphSohn/tdk301RP` twice.
-- **FORAGE-016** When another mod has emptied the mission vehicle list after Better Contracts loaded its groups, the
-  first lookup of vehicle groups for a contract adds the groups of `missionVehicles/baseGame.xml` again and logs
+- **FORAGE-016** When no `GREEN_FORAGE` harvest group is loaded at the first lookup of vehicle groups for a contract
+  (another mod emptied the mission vehicle list after Better Contracts loaded its groups), that lookup adds the
+  groups of `missionVehicles/baseGame.xml` again and logs
   `[BC] mission vehicle groups were reset by another mod, re-adding BetterContracts groups`. This check runs once
   per game; it adds nothing while `GREEN_FORAGE` groups are loaded, and nothing when a `userDefined.xml` with
   `overwrite="true"` replaced the vehicle list.
+- **FORAGE-017** In the base game, all nine `GREEN_FORAGE` groups load: every vehicle file they name exists in the
+  game's store, and the mowers, cutters, loader wagons and forage harvesters can harvest and carry clover and
+  grass. [manual]
 
 ## Contract generation
 - **FORAGE-020** A harvest contract for a field whose fruit is grass-like is a forage harvest: it is generated only
@@ -65,6 +70,9 @@ and the windrow a player sells counts toward the contract. The rest of harvest c
   again (FORAGE-011). A contract not yet accepted whose saved vehicle group isn't in that list gets one of the listed
   groups instead (its vehicles and its group identifier). Accepted contracts keep their group, and contracts on
   other crops aren't touched at this point.
+- **FORAGE-042** With `FS25_AdditionalContracts` loaded, its chaff, fruit collect and bale collect contracts on a
+  grass-like fruit are treated the same way when a savegame loads (FORAGE-040), with the groups of their own type,
+  size and variant (FORAGE-011).
 - **FORAGE-041** With debug on, each such contract logs one line: `[BC] grass harvest <fruit> on field <field>:
   status <status>, basegame variant <variant>, used variant <variant of the first group>, groups <count>, vehicle
   group <before> -> <after>`.

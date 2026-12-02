@@ -148,6 +148,8 @@ def join_gets_values():
     client = Game().start()
     names = [s.name for s in server.bc.settingsMgr.settings.values()]
     check("pfYield" in names and "genForage" in names, "SET-020 both are in the list of synced settings")
+    tab = [v for k, v in properties(server) if k == "setting"]
+    check(names == tab, f"SET-020 the synced settings are in the order of the settings tab: {names}")
     server.bc.onWriteStream(server.bc, 1)
     written = list(server.streams.items[1])
     check(len(written) == len(names), "one value per setting")

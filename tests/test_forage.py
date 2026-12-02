@@ -118,6 +118,18 @@ def vehicle_groups():
     m = g.mission(fruit="WHEAT", size="medium")
     groups = list(g.env.getGroups(m).values())
     check(groups and all(x.variant == "GRAIN" for x in groups), "FORAGE-011 a wheat harvest gets GRAIN groups")
+    # another contract type on a grass-like fruit keeps its own type's groups
+    sow = g.mission(fruit="GRASS", size="medium", typeName="sowMission")
+    sow.getVehicleVariant = g.run("return function() return 'GRAIN' end")
+    groups = list(g.env.getGroups(sow).values())
+    expected = [grp.identifier for grp in g.g.g_missionManager.missionVehicles.sowMission.medium.values()
+                if grp.variant == "GRAIN"]
+    check(expected and [x.identifier for x in groups] == expected,
+          f"FORAGE-011 a sow contract on grass gets the medium GRAIN sowing groups: {[x.variant for x in groups]}")
+    sow.getVehicleVariant = g.run("return function() return nil end")
+    groups = list(g.env.getGroups(sow).values())
+    check(len(groups) == len(list(g.g.g_missionManager.missionVehicles.sowMission.medium.values())) > len(expected),
+          "FORAGE-011 a contract that reports no variant gets every group of its size")
 
     # without GREEN_FORAGE groups (and the re-add check done), a clover harvest gets its own variant's groups
     g = Game().start()
@@ -457,3 +469,52 @@ def saved_grass_contract_debug_line():
     g = Game().start()
     loaded(g, "CLOVER", g.g.MissionStatus.CREATED, 99)
     check(not [x for x in g.log() if x.startswith("[BC] grass harvest")], "FORAGE-041 no line with debug off")
+
+
+@test
+def additional_contracts_saved():
+    g = Game(mods=["FS25_AdditionalContracts"])
+    g.run('''
+        local cls = setmetatable({}, {__index = AbstractFieldMission})
+        function cls.onSavegameLoaded(self) end
+        function cls.getDetails(self) return {} end
+        g_missionManager:addMissionType("chaffMission", cls, {maxNumInstances = 10})''')
+    g.start()
+    g.run('''g_missionManager.missionVehicles.chaffMission = {small = {newGroup("GRAIN", 501),
+        newGroup("GREEN_FORAGE", 502), newGroup("GRAIN", 503)}}''')
+    grain = g.run("return function() return 'GRAIN' end")
+
+    m = g.mission(fruit="GRASS", typeName="chaffMission", group=99)
+    m.getVehicleVariant = grain
+    m.field = g.g.newField("GRASS")
+    m.onSavegameLoaded(m)
+    ids = [x.identifier for x in (m.groups or g.lua.table()).values()]
+    check(ids == [501, 503], f"FORAGE-042 a loaded chaff contract on grass gets its own GRAIN groups: {ids}")
+    check(m.vehicleGroupIdentifier == 501 and m.vehiclesToLoad is not None,
+          "FORAGE-042 not yet accepted, with an unknown group: it gets one of them")
+
+    m = g.mission(fruit="GRASS", typeName="chaffMission", group=99, status=g.g.MissionStatus.RUNNING)
+    m.getVehicleVariant = grain
+    m.field = g.g.newField("GRASS")
+    m.onSavegameLoaded(m)
+    check(m.groups is not None and m.vehicleGroupIdentifier == 99, "FORAGE-042 an accepted chaff contract keeps it")
+
+    m = g.mission(fruit="WHEAT", typeName="chaffMission", group=99)
+    m.getVehicleVariant = grain
+    m.field = g.g.newField("WHEAT")
+    m.onSavegameLoaded(m)
+    check(m.groups is None and m.vehicleGroupIdentifier == 99, "FORAGE-042 a chaff contract on wheat isn't touched")
+
+    g = Game()
+    g.run('''
+        local cls = setmetatable({}, {__index = AbstractFieldMission})
+        function cls.onSavegameLoaded(self) end
+        g_missionManager:addMissionType("chaffMission", cls, {maxNumInstances = 10})''')
+    g.start()
+    g.run('g_missionManager.missionVehicles.chaffMission = {small = {newGroup("GRAIN", 501)}}')
+    m = g.mission(fruit="GRASS", typeName="chaffMission", group=99)
+    m.getVehicleVariant = g.run("return function() return 'GRAIN' end")
+    m.field = g.g.newField("GRASS")
+    m.onSavegameLoaded(m)
+    check(m.groups is None and m.vehicleGroupIdentifier == 99,
+          "FORAGE-042 without FS25_AdditionalContracts its contracts aren't touched")

@@ -19,7 +19,8 @@ expects, and Better Contracts' numbers for that contract follow it. The base gam
   `expected - keep - delivered` rounded to 100 l, never below 0. Both show "Profit from harvest:" as `keep` times
   the selling station's price.
 - **PFY-012** The completion of a harvest contract is
-  `min(1, 0.8 * min(1, field completion) + 0.2 * min(1, delivered / expected / share to deliver))`, with the
-  expected amount of PFY-001.
+  `min(1, 0.8 * min(1, field share) + 0.2 * min(1, delivered / expected / share to deliver))`, with the
+  expected amount of PFY-001. The field share is the field's completion divided by upstream's setting for the share
+  of the field to work (95 % by default).
 - **PFY-013** The second progress bar of an active contract shows `delivered / (expected - keep)` as a percentage,
   with the expected amount of PFY-001.
