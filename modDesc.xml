@@ -11,6 +11,9 @@
 Changelog v1.3.2.2
 - Fixed: a harvest contract that expects no crop gets its completion from the field work again (no division by zero), and its delivery bar shows 100 % instead of inf or nan.
 - Fixed: the setting Precision Farming yield is grayed out when Precision Farming isn't loaded (it only works with it).
+- Fixed: when another mod removes the forage vehicle groups, they are added back the same way as at game start.
+- The English texts use American spelling (canceled, corn).
+- This DTM Mods edition adds: forage harvest contracts for clover, alfalfa and grass with mowers, loader wagons and forage harvesters (setting Forage harvest), the setting Precision Farming yield, and a warning when FS25_Contracts_Plus is also loaded.
 
 Changelog v1.3.2.1
 - The author now shows as DTM Mods, Fennell in the mod list, with credit to Mmtrx, who made the original mod.
@@ -89,6 +92,12 @@ GitHub link: https://github.com/Mmtrx/FS25_BetterContracts/issues
 		</en>
 		<de>
 			<![CDATA[
+Changelog v1.3.2.2
+- Behoben: Ein Ernteauftrag, der keine Ernte erwartet, bekommt seinen Fortschritt wieder aus der Feldarbeit (keine Division durch null), und sein Lieferbalken zeigt 100 % statt inf oder nan.
+- Behoben: Die Einstellung Precision Farming Ertrag ist ausgegraut, wenn Precision Farming nicht geladen ist (sie wirkt nur damit).
+- Behoben: Entfernt ein anderer Mod die Grünfutter-Fahrzeuggruppen, werden sie wie beim Spielstart wieder hinzugefügt.
+- Diese Ausgabe von DTM Mods bringt: Ernteaufträge für Grünfutter (Klee, Luzerne, Gras) mit Mähwerken, Ladewagen und Feldhäckslern (Einstellung Grünfutter-Ernte), die Einstellung Precision Farming Ertrag und eine Warnung, wenn FS25_Contracts_Plus ebenfalls geladen ist.
+
 Changelog v1.3.0.7
 o NEU:
 - Auswahldialog für Leasing-Fahrzeuge
@@ -144,6 +153,12 @@ Für Fehlermeldungen, Verbesserungswünsche siehe
 		</de>
 		<fr>
 			<![CDATA[
+Changelog v1.3.2.2
+- Corrigé : un contrat de récolte qui n'attend aucune récolte reprend sa progression du travail au champ (plus de division par zéro), et sa barre de livraison affiche 100 % au lieu de inf ou nan.
+- Corrigé : le réglage Rendement Precision Farming est grisé quand Precision Farming n'est pas chargé (il ne fonctionne qu'avec lui).
+- Corrigé : si un autre mod retire les groupes de véhicules de fourrage, ils sont rajoutés comme au début de la partie.
+- Cette édition DTM Mods ajoute : des contrats de récolte de fourrage pour le trèfle, la luzerne et l'herbe avec faucheuses, autochargeuses et ensileuses (réglage Récolte de fourrage), le réglage Rendement Precision Farming et un avertissement quand FS25_Contracts_Plus est aussi chargé.
+
 Changelog v1.3.0.7
 o NOUVEAUTÉS :
 - boîte de dialogue de sélection des véhicules loués

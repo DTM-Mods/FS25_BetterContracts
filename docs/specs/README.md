@@ -20,5 +20,6 @@ struck through and stays (`~~**PFY-012**~~ Retired in 1.3.3.0, replaced by PFY-0
 Tags at the end of a requirement: `[manual]` only checkable in the game (no test needed), `[todo]` planned, not built.
 
 Written in American English, like everything DTM writes for the player (color, center, plow; cover crop, not
-`catch crop`): the spec check reports British spellings and terms. Upstream's own texts stay as they are, so that
-merging upstream releases doesn't conflict.
+`catch crop`): the spec check reports British spellings and terms. Upstream's own texts keep their wording, so that
+merging upstream releases rarely conflicts; only a British spelling or term in an English text the player reads is
+changed (PKG-004), never a key.

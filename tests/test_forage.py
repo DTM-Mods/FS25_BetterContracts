@@ -1,7 +1,7 @@
 """Forage harvest contracts (docs/specs/forage.md, FORAGE-)."""
 import xml.etree.ElementTree as ET
 
-from harness import ROOT, Game, check, test
+from harness import MOD_DIR, ROOT, Game, check, test
 
 
 def fruit(g, name):
@@ -291,6 +291,32 @@ def own_groups_added_again():
     g.env.getGroups(g.mission(fruit="WHEAT"))
     check(len(g.groups("GREEN_FORAGE")) == 0 and msg not in g.log("info"),
           "FORAGE-016 nothing is added when a userDefined.xml replaced the vehicle list")
+
+
+@test
+def own_groups_added_again_like_the_first_time():
+    g = Game().start()
+    # a userDefined.xml checked after baseGame.xml left its own required mods behind
+    g.run("BetterContracts.modVehicles = {[1] = 'FS25_someUserMod', [2] = 'FS25_otherUserMod'}")
+    g.run("""
+        BC_LOADS = {}
+        local load = BetterContracts.loadExtraMissionVehicles
+        BetterContracts.loadExtraMissionVehicles = function(self, xmlFilename, baseDir, ...)
+            table.insert(BC_LOADS, {file = xmlFilename, baseDir = baseDir,
+                mod1 = self.modVehicles[1], mod2 = self.modVehicles[2]})
+            return load(self, xmlFilename, baseDir, ...)
+        end
+        g_missionManager.missionVehicles = {}
+    """)
+    g.env.getGroups(g.mission(fruit="WHEAT", size="medium"))
+    loads = list(g.env.BC_LOADS.values())
+    check(len(loads) == 1 and loads[0].file == MOD_DIR + "missionVehicles/baseGame.xml",
+          f"FORAGE-018 the groups are loaded again from baseGame.xml: {[l.file for l in loads]}")
+    check(loads[0].baseDir == "/game/",
+          f"FORAGE-018 with the base folder the game gave the first load, not the mod's: {loads[0].baseDir}")
+    check(loads[0].mod1 is None and loads[0].mod2 is None,
+          f"FORAGE-018 with baseGame.xml's required mods checked again: {loads[0].mod1}, {loads[0].mod2}")
+    check(len(g.groups("GREEN_FORAGE")) == 9, "FORAGE-018 and all nine GREEN_FORAGE groups load")
 
 
 # --- contract generation ----------------------------------------------------------------------------------------

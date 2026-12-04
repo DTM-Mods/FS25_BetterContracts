@@ -57,3 +57,69 @@ def sheet_keys():
 def sheet_icon():
     with Image.open(ROOT / "modhub" / "icon_512.png") as img:
         check(img.size == (512, 512), f"PKG-012 the ModHub icon is 512 x 512: {img.size}")
+
+
+# what this edition adds, in the words each language uses for it
+ADDITIONS = {
+    "en": ["forage harvest contracts", "Precision Farming yield", "FS25_Contracts_Plus"],
+    "de": ["Grünfutter", "Precision Farming Ertrag", "FS25_Contracts_Plus"],
+    "fr": ["fourrage", "Rendement Precision Farming", "FS25_Contracts_Plus"],
+}
+
+
+def changelog_entry(text, header):
+    """The lines of one changelog entry: from its header up to the next blank line."""
+    start = text.index(header)
+    return text[start:].split("\n\n", 1)[0]
+
+
+@test
+def mod_desc_changelog_every_language():
+    md = mod_desc()
+    version = md.findtext("version")
+    langs = sorted(e.tag for e in md.find("description"))
+    check(langs == ["de", "en", "fr"], f"PKG-003 modDesc's description languages: {langs}")
+    for lang, words in ADDITIONS.items():
+        text = md.find(f"description/{lang}").text.replace("\r\n", "\n").strip()
+        check(text.startswith(f"Changelog v{version}\n"),
+              f"PKG-003 the {lang} description starts with Changelog v{version}")
+        entry = changelog_entry(text, f"Changelog v{version}")
+        missing = [w for w in words if w not in entry]
+        check(not missing, f"PKG-003 the {lang} entry for {version} names this edition's additions: missing {missing}")
+
+
+BRITISH = re.compile(r"\b(cancell\w*|maize|colour\w*|centre\w*|metres?|fertilis\w*|"
+                     r"tyres?|plough\w*|grey|licence|programme|dialogue|organis\w*|catch crops?|lorry|lorries|"
+                     r"oilseed rape|travell\w*)\b", re.IGNORECASE)
+
+
+@test
+def english_texts_american():
+    texts = l10n("en")
+    check("canceling a contract" in texts["bc_hardMode_tooltip"],
+          f"PKG-004 bc_hardMode_tooltip says canceling: {texts['bc_hardMode_tooltip']}")
+    check("canceled contract" in texts["bc_hardPenalty_tooltip"],
+          f"PKG-004 bc_hardPenalty_tooltip says canceled: {texts['bc_hardPenalty_tooltip']}")
+    check("including corn," in texts["bc_genGrain_tooltip"],
+          f"PKG-004 bc_genGrain_tooltip says corn: {texts['bc_genGrain_tooltip']}")
+    british = sorted({f"{k}: {m.group(0)}" for k, v in texts.items() for m in BRITISH.finditer(v or "")})
+    check(not british, f"PKG-004 l10n_en.xml has no British spelling or term: {british}")
+
+
+@test
+def sheet_changelog():
+    version = mod_desc().findtext("version")
+    text = sheet().replace("\r\n", "\n")
+    for lang, section, header in (("en", "## Description English", f"Changelog {version}:"),
+                                  ("de", "## Description German", f"Changelog {version}:"),
+                                  ("fr", "## Description French", f"Changelog {version} :")):
+        block = text.split(section, 1)[1].split("```", 2)[1]
+        check(header in block, f"PKG-013 the sheet's {lang} description has {header!r}")
+        entry = changelog_entry(block, header)
+        check(entry.strip() == block[block.index(header):].strip(),
+              f"PKG-013 the {lang} changelog of {version} ends the description")
+        missing = [w for w in ADDITIONS[lang] if w.lower() not in entry.lower()]
+        check(not missing, f"PKG-013 the sheet's {lang} changelog names this edition's additions: missing {missing}")
+    notes = text.split("## Before uploading", 1)[1]
+    found = set(re.findall(r"\b1\.\d+\.\d+\.\d+\b", notes)) - {"1.3.2.0", "1.3.0.7"}
+    check(found == {version}, f"PKG-013 the notes under Before uploading give modDesc's version: {sorted(found)}")

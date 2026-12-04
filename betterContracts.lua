@@ -617,7 +617,6 @@ function BetterContracts:allowHarvest()
 		VEGETABLES ="VEGETABLE",
 		GRAIN = "GRAIN",
 		ONION = "VEGETABLE",
-		GREEN_FORAGE = "FORAGE",
 	}
 	local field = g_fieldManager:getFieldForMission()
 	if field == nil then 

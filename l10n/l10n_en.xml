@@ -145,9 +145,9 @@
 
 		<text name="bc_hardModeTitle" text="Higher difficulty" />
 		<text name="bc_hardMode" text="Activated" />
-		<text name="bc_hardMode_tooltip" text="If active, cancelling a contract will cost a penalty. Borrowing contract equipment is only unlocked after completing some jobs." />
+		<text name="bc_hardMode_tooltip" text="If active, canceling a contract will cost a penalty. Borrowing contract equipment is only unlocked after completing some jobs." />
 		<text name="bc_hardPenalty" text="Penalty" />
-		<text name="bc_hardPenalty_tooltip" text="Penalty amount for cancelled contract (in % of contract reward)." />
+		<text name="bc_hardPenalty_tooltip" text="Penalty amount for canceled contract (in % of contract reward)." />
 		<text name="bc_hardLease" text="Unlock borrowing equipment" />
 		<text name="bc_hardLease_tooltip" text="Number of successful jobs for an NPC farmer, before they lend you their equipment." />
 		<text name="bc_hardExpire" text="Deadline" />
@@ -169,7 +169,7 @@
 		<text name="bc_generationInterval_tooltip" text="Amount of in-game 6-minute intervals to wait before generating new contracts." />
 
 		<text name="bc_genGrain" text="Grain harvest" />
-		<text name="bc_genGrain_tooltip" text="Generate grain harvest contracts (possibly including maize, cotton)" />
+		<text name="bc_genGrain_tooltip" text="Generate grain harvest contracts (possibly including corn, cotton)" />
 		<text name="bc_genVegetable" text="Vegetable harvest" />
 		<text name="bc_genVegetable_tooltip" text="Generate harvest contracts for carrots, beetroot, parsnip, and onions" />
 		<text name="bc_genGreen" text="Green crop harvest" />

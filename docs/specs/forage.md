@@ -46,6 +46,9 @@ and the windrow a player sells counts toward the contract. The rest of harvest c
 - **FORAGE-017** In the base game, all nine `GREEN_FORAGE` groups load: every vehicle file they name exists in the
   game's store, and the mowers, cutters, loader wagons and forage harvesters can harvest and carry clover and
   grass. [manual]
+- **FORAGE-018** The groups added again (FORAGE-016) load the same way as the first time: the file's vehicle file
+  names are relative to the base folder the game gave the first load, and its required mods (`requiredMods`) are
+  checked again from that file, not taken over from a `userDefined.xml` checked in between.
 
 ## Contract generation
 - **FORAGE-020** A harvest contract for a field whose fruit is grass-like is a forage harvest: it is generated only

@@ -47,11 +47,13 @@ Better Contracts is Mmtrx's mod for the game's contracts, in the DTM Mods editio
 
 How to use: D switches the details on and off, M shows the active contracts display. Settings: game settings menu, Better Contracts tab.
 
-Changelog 1.3.2.0:
-- Fixed crashes on the settings tab and with vehicle groups
-- Your own mission vehicle list (userDefined.xml) is used even when single vehicles are missing
-- No more "could not find appropriate vehicle" warning for some harvest contracts
-- A warning when FS25_Contracts_Plus is also loaded (use only one of the two)
+Changelog 1.3.2.2:
+- New in this edition: forage harvest contracts for clover, alfalfa and grass with mowers, loader wagons and forage harvesters (setting Forage harvest)
+- New in this edition: the setting Precision Farming yield, for harvest contracts with Precision Farming
+- New in this edition: a warning when FS25_Contracts_Plus is also loaded (use only one of the two)
+- Fixed: a harvest contract that expects no crop no longer shows inf or nan
+- Fixed: Precision Farming yield is grayed out when Precision Farming isn't loaded
+- From Better Contracts 1.3.2.0: fixed crashes on the settings tab and with vehicle groups, your own mission vehicle list (userDefined.xml) is used even when single vehicles are missing, no more "could not find appropriate vehicle" warning for some harvest contracts
 ```
 
 ## Description German
@@ -68,11 +70,13 @@ Better Contracts ist Mmtrx' Mod für die Aufträge im Spiel, hier in der Ausgabe
 
 Bedienung: D schaltet die Details ein und aus, M zeigt die Anzeige der aktiven Aufträge. Einstellungen: Einstellungsmenü des Spiels, Reiter Better Contracts.
 
-Changelog 1.3.2.0:
-- Abstürze im Einstellungsreiter und bei Fahrzeuggruppen behoben
-- Die eigene Fahrzeugliste (userDefined.xml) wird auch genutzt, wenn einzelne Fahrzeuge fehlen
-- Keine Warnung "could not find appropriate vehicle" mehr bei manchen Ernteaufträgen
-- Warnung, wenn FS25_Contracts_Plus ebenfalls geladen ist (nur einen der beiden nutzen)
+Changelog 1.3.2.2:
+- Neu in dieser Ausgabe: Ernteaufträge für Grünfutter (Klee, Luzerne, Gras) mit Mähwerken, Ladewagen und Feldhäckslern (Einstellung Grünfutter-Ernte)
+- Neu in dieser Ausgabe: die Einstellung Precision Farming Ertrag für Ernteaufträge mit Precision Farming
+- Neu in dieser Ausgabe: Warnung, wenn FS25_Contracts_Plus ebenfalls geladen ist (nur einen der beiden nutzen)
+- Behoben: Ein Ernteauftrag, der keine Ernte erwartet, zeigt nicht mehr inf oder nan
+- Behoben: Precision Farming Ertrag ist ausgegraut, wenn Precision Farming nicht geladen ist
+- Aus Better Contracts 1.3.2.0: Abstürze im Einstellungsreiter und bei Fahrzeuggruppen behoben, die eigene Fahrzeugliste (userDefined.xml) wird auch genutzt, wenn einzelne Fahrzeuge fehlen, keine Warnung "could not find appropriate vehicle" mehr bei manchen Ernteaufträgen
 ```
 
 ## Description French
@@ -89,15 +93,17 @@ Better Contracts est le mod de Mmtrx pour les contrats du jeu, dans l'édition D
 
 Utilisation : D active ou désactive les détails, M affiche les contrats actifs. Réglages : menu des paramètres du jeu, onglet Better Contracts.
 
-Changelog 1.3.2.0 :
-- Plantages corrigés dans l'onglet des réglages et avec les groupes de véhicules
-- Votre liste de véhicules (userDefined.xml) est utilisée même s'il manque des véhicules
-- Plus d'avertissement « could not find appropriate vehicle » pour certains contrats de récolte
-- Avertissement si FS25_Contracts_Plus est aussi chargé (n'utilisez que l'un des deux)
+Changelog 1.3.2.2 :
+- Nouveau dans cette édition : contrats de récolte de fourrage pour le trèfle, la luzerne et l'herbe avec faucheuses, autochargeuses et ensileuses (réglage Récolte de fourrage)
+- Nouveau dans cette édition : le réglage Rendement Precision Farming pour les contrats de récolte avec Precision Farming
+- Nouveau dans cette édition : avertissement si FS25_Contracts_Plus est aussi chargé (n'utilisez que l'un des deux)
+- Corrigé : un contrat de récolte qui n'attend aucune récolte n'affiche plus inf ou nan
+- Corrigé : Rendement Precision Farming est grisé quand Precision Farming n'est pas chargé
+- De Better Contracts 1.3.2.0 : plantages corrigés dans l'onglet des réglages et avec les groupes de véhicules, votre liste de véhicules (userDefined.xml) est utilisée même s'il manque des véhicules, plus d'avertissement « could not find appropriate vehicle » pour certains contrats de récolte
 ```
 
 ## Before uploading
 
 - This is a fork of Better Contracts by Mmtrx (GPL-3.0), which is already on ModHub. ModHub rejects copies of existing mods, so this needs Mmtrx's permission; the version 1.3.2.2 is also only two steps past the original's 1.3.2.0.
-- The mod's own descriptions in modDesc.xml are still Mmtrx's: the German and French ones stop at 1.3.0.7, none mention this edition's additions, and they send players to Mmtrx's GitHub for issues.
-- One French in-game text is missing (`bc_genVegetable_tooltip`); German is complete.
+- The mod's own descriptions in modDesc.xml are still mostly Mmtrx's: each starts with the changelog of 1.3.2.2, which names this edition's additions, but the German and French ones then jump to 1.3.0.7, and all three send players to Mmtrx's GitHub for issues.
+- The German and French in-game texts are complete.

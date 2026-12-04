@@ -47,6 +47,7 @@ function BetterContracts.loadMissionVehicles(missionManager, superFunc, xmlFilen
 	if superFunc(missionManager, xmlFilename, baseDir) then 
 		if self.loadedVehicles then return true end -- we already loaded our extra missionVehicles
 
+		self.vehiclesBaseDir = baseDir 	-- ensureOwnVehicles() loads our groups again with it
 		self:checkExtraMissionVehicles(self.directory .. "missionVehicles/baseGame.xml",baseDir)
 		self:loadExtraMissionVehicles(self.directory.."missionVehicles/baseGame.xml", baseDir)
 		self.loadedVehicles = true
@@ -621,7 +622,11 @@ function BetterContracts:ensureOwnVehicles()
 	self.ownVecsChecked = true
 	if self:hasHarvestVariant("GREEN_FORAGE") then return end
 	Logging.info("[BC] mission vehicle groups were reset by another mod, re-adding BetterContracts groups")
-	self:loadExtraMissionVehicles(self.directory.."missionVehicles/baseGame.xml", self.directory)
+	-- same as the first load: its base folder, and our own requiredMods (not those of a userDefined.xml)
+	local xmlFilename = self.directory.."missionVehicles/baseGame.xml"
+	local baseDir = self.vehiclesBaseDir or self.directory
+	self:checkExtraMissionVehicles(xmlFilename, baseDir)
+	self:loadExtraMissionVehicles(xmlFilename, baseDir)
 end
 function getGroups(m)
 	-- get all possible vehicle groups for mission m
