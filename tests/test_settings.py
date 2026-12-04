@@ -191,3 +191,25 @@ def english_texts():
           "SET-030 the English title and tooltip of Precision Farming yield")
     check(en["bc_genForage"] == FORAGE_TITLE and en["bc_genForage_tooltip"] == FORAGE_TOOLTIP,
           "SET-031 the English title and tooltip of Forage harvest")
+
+
+def open_settings_tab(g):
+    """InGameMenuSettingsFrame:onFrameOpen() with the mod's appended function (the frame itself is a stand-in)."""
+    frame = g.lua.eval("setmetatable({}, {__index = function() return function() end end})")
+    g.env.onSettingsFrameOpen(frame)
+
+
+@test
+def pf_yield_disabled_without_precision_farming():
+    g = Game().start()
+    c = control(g, "pfYield")
+    open_settings_tab(g)
+    check(c.elements[1].disabled is True and c.elements[2].disabled is True,
+          "SET-004 without Precision Farming the control and its title are disabled when the tab opens")
+    check(not control(g, "toDeliver").elements[1].disabled, "SET-004 only the Precision Farming yield is disabled")
+    g = Game(mods=["FS25_precisionFarming"]).start()
+    c = control(g, "pfYield")
+    c.elements[1].disabled = True   # as if disabled before: opening the tab sets it again
+    open_settings_tab(g)
+    check(c.elements[1].disabled is False and c.elements[2].disabled is False,
+          "SET-004 with Precision Farming the control and its title are enabled")

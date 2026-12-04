@@ -103,8 +103,12 @@ function getCompletion(self,superf)
 end
 function harvestCompletion(self,superf)
 	-- overwrites HarvestMission:getCompletion()
-	local sellCompletion = 
-	 math.min(self.depositedLiters / BetterContracts:getExpectedLiters(self) / HarvestMission.SUCCESS_FACTOR, 1)
+	-- DTM: a contract that expects nothing has nothing left to deliver (no 0/0 = NaN)
+	local expected = BetterContracts:getExpectedLiters(self)
+	local sellCompletion = 1
+	if expected > 0 then
+		sellCompletion = math.min(self.depositedLiters / expected / HarvestMission.SUCCESS_FACTOR, 1)
+	end
 	local harvestCompletion = math.min(getCompletion(self), 1)
 	return math.min(1, 0.8 * harvestCompletion + 0.2 * sellCompletion)
 end
@@ -464,7 +468,12 @@ function BetterContracts:showProgressBars(contract, on)
 	self.my.prog1:setText(string.format("  %.0f%%", m.fieldPercentageDone * 100))
 	updateBar(self.my.progressBar1, fullwidth, m.fieldPercentageDone)
 
-	local deliverPercent = m.depositedLiters/(BetterContracts:getExpectedLiters(m)- (m.info.keep or 0))
+	-- DTM: nothing to deliver shows as 100 %, not inf or NaN
+	local toDeliver = BetterContracts:getExpectedLiters(m) - (m.info.keep or 0)
+	local deliverPercent = 1
+	if toDeliver > 0 then
+		deliverPercent = m.depositedLiters / toDeliver
+	end
 	self.my.prog2:setText(string.format("  %.0f%%", deliverPercent * 100))
 	updateBar(self.my.progressBar2, fullwidth, deliverPercent)
 end

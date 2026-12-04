@@ -8,6 +8,9 @@ upstream settings, they are saved with the savegame and shared with every player
 - **SET-002** Its default is 100 %: in a new savegame, and when the savegame's settings file has no `pfYield`.
 - **SET-003** It is saved as `BetterContracts#pfYield` in the savegame's `FS25_BetterContracts.xml` and read back
   when the savegame loads.
+- **SET-004** Without `FS25_precisionFarming` the setting does nothing (PFY-002), so each time the settings tab
+  opens its control and title are disabled (grayed out); with Precision Farming loaded they are enabled. Its value
+  is still saved and synced (SET-003, SET-020).
 
 ## Forage harvest
 - **SET-010** The settings tab has the switch "Forage harvest" (`genForage`) in the section "Contract generation",

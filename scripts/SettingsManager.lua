@@ -146,6 +146,8 @@ function onSettingsFrameOpen(self)
 		--settingsMgr:updateDisabled("lazyNPC")				
 		settingsMgr:updateDisabled("discountMode")			
 		settingsMgr:updateDisabled("hardMode")
+		-- DTM: Precision Farming yield only works with FS25_precisionFarming
+		settingsMgr.pfYield.setting:updateDisabled(not g_modIsLoaded.FS25_precisionFarming)
 
 		if bc.contractBoost then 
 		-- disable if ContractBoost.settings.enableContractValueOverrides is on

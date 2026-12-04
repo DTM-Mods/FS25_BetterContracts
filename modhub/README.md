@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Better Contracts |
 | Title German | Better Contracts |
 | Title French | Better Contracts |
-| Version | `1` `3` `2` `1` |
+| Version | `1` `3` `2` `2` |
 | Author | DTM Mods, Fennell (based on Better Contracts by Mmtrx) |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |
@@ -98,6 +98,6 @@ Changelog 1.3.2.0 :
 
 ## Before uploading
 
-- This is a fork of Better Contracts by Mmtrx (GPL-3.0), which is already on ModHub. ModHub rejects copies of existing mods, so this needs Mmtrx's permission; the version 1.3.2.1 is also only one step past the original's 1.3.2.0.
+- This is a fork of Better Contracts by Mmtrx (GPL-3.0), which is already on ModHub. ModHub rejects copies of existing mods, so this needs Mmtrx's permission; the version 1.3.2.2 is also only two steps past the original's 1.3.2.0.
 - The mod's own descriptions in modDesc.xml are still Mmtrx's: the German and French ones stop at 1.3.0.7, none mention this edition's additions, and they send players to Mmtrx's GitHub for issues.
 - One French in-game text is missing (`bc_genVegetable_tooltip`); German is complete.

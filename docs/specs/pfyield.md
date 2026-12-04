@@ -24,3 +24,7 @@ expects, and Better Contracts' numbers for that contract follow it. The base gam
   of the field to work (95 % by default).
 - **PFY-013** The second progress bar of an active contract shows `delivered / (expected - keep)` as a percentage,
   with the expected amount of PFY-001.
+- **PFY-014** A harvest contract whose expected amount (PFY-001) is 0 counts its delivery share as 1 (nothing left to
+  deliver), so its completion is `min(1, 0.8 * min(1, field share) + 0.2)`: a number, never NaN or infinite.
+- **PFY-015** When the amount to deliver (`expected - keep`) is 0, the second progress bar shows 100 % and is full,
+  never `inf%` or `nan%`.

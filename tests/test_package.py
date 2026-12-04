@@ -14,9 +14,9 @@ DTM_TEXTS = ["bc_pfYield", "bc_pfYield_tooltip", "bc_genForage", "bc_genForage_t
 def mod_desc_author_version():
     md = mod_desc()
     check(md.findtext("author") == AUTHOR, f"PKG-001 the author: {md.findtext('author')}")
-    check(md.findtext("version") == "1.3.2.1", f"PKG-001 the version: {md.findtext('version')}")
+    check(md.findtext("version") == "1.3.2.2", f"PKG-001 the version: {md.findtext('version')}")
     en = md.find("description/en").text.strip()
-    check(en.startswith("Changelog v1.3.2.1\n"), "PKG-001 the English description starts with Changelog v1.3.2.1")
+    check(en.startswith("Changelog v1.3.2.2\n"), "PKG-001 the English description starts with Changelog v1.3.2.2")
 
 
 @test

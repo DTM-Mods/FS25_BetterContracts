@@ -3,8 +3,8 @@ What DTM changed in modDesc and the l10n files, and the ModHub upload sheet in `
 the mod.
 
 ## modDesc and texts
-- **PKG-001** modDesc's author is "DTM Mods, Fennell (based on Better Contracts by Mmtrx)" and its version 1.3.2.1.
-  Its English description starts with the entry "Changelog v1.3.2.1".
+- **PKG-001** modDesc's author is "DTM Mods, Fennell (based on Better Contracts by Mmtrx)" and its version 1.3.2.2.
+  Its English description starts with the entry "Changelog v1.3.2.2".
 - **PKG-002** Every l10n file of the mod (br, cs, cz, da, de, en, es, fr, it, jp, pl, pt, ru, tr, uk) has the
   texts DTM added, none of them empty: `bc_pfYield`, `bc_pfYield_tooltip`, `bc_genForage`, `bc_genForage_tooltip`
   and `bc_conflictContractsPlus`.

@@ -134,3 +134,36 @@ def progress_bar():
               f"{g.bc.my.prog2.text!r}")
         check(near(g.bc.my.progressBar2.width, int(text.strip()[:-1]) / 100),
               f"PFY-013 the bar's width follows it: {g.bc.my.progressBar2.width}")
+
+
+def is_number(x):
+    return x == x and x not in (float("inf"), float("-inf"))
+
+
+@test
+def completion_with_nothing_expected():
+    for mods in ([PF], []):
+        g = Game(mods=mods).start(savegame=SAVE_08)
+        m = g.mission(fruit="WHEAT", expected=0, deposited=0, fieldCompletion=0.475)
+        c = m.getCompletion(m)
+        check(is_number(c) and near(c, 0.6),
+              f"PFY-014 0 expected: the delivery share counts as 1, 0.8 * 0.5 + 0.2 = 0.6, never NaN: {c}")
+        m.fieldCompletion = 0.95
+        c = m.getCompletion(m)
+        check(near(c, 1), f"PFY-014 0 expected and the field done: the contract completes: {c}")
+        m.depositedLiters = 500
+        m.fieldCompletion = 0.475
+        c = m.getCompletion(m)
+        check(is_number(c) and near(c, 0.6), f"PFY-014 0 expected, something delivered: never infinite: {c}")
+
+
+@test
+def progress_bar_with_nothing_to_deliver():
+    for expected_liters, deposited in ((0, 0), (0, 300)):
+        g = Game(mods=[PF]).start(savegame=SAVE_08)
+        g.run(PROGRESS)
+        m = g.mission(fruit="WHEAT", expected=expected_liters, deposited=deposited, fieldPercentageDone=0.25, keep=0)
+        g.bc.showProgressBars(g.bc, g.lua.table(mission=m), True)
+        check(g.bc.my.prog2.text == "  100%",
+              f"PFY-015 nothing to deliver shows 100 %, not inf or nan: {g.bc.my.prog2.text!r}")
+        check(near(g.bc.my.progressBar2.width, 1), f"PFY-015 and the bar is full: {g.bc.my.progressBar2.width}")
